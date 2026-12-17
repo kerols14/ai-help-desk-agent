@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% from "_macros.html" import priority, outcome %}
+{% block title %}Agent console{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Agent console</h1>
+    <p>How the assistant is doing: how many problems it solves without a technician, which articles work, and where the knowledge base has gaps.</p></div>
+</div>
+
+{% set decided = (t.self_solved or 0) + (t.tickets or 0) %}
+<div class="kpis">
+  <div class="card kpi hero"><div class="label">Solved without a ticket</div>
+    <div class="value">{{ t.deflection_pct|int if t.deflection_pct is not none else '–' }}%</div>
+    <div class="sub">{{ t.self_solved or 0 }} of {{ decided }} finished chats</div></div>
+  <div class="card kpi"><div class="label">Conversations</div><div class="value">{{ t.conversations }}</div>
+    <div class="sub">{{ t.still_open or 0 }} still in progress</div></div>
+  <div class="card kpi"><div class="label">Tickets created</div><div class="value">{{ t.tickets or 0 }}</div>
+    <div class="sub">already triaged and routed</div></div>
+  <div class="card kpi"><div class="label">Urgent tickets</div><div class="value">{{ t.urgent_tickets or 0 }}</div>
+    <div class="sub">Critical or High priority</div></div>
+  <div class="card kpi"><div class="label">Avg. triage confidence</div><div class="value">{{ t.avg_confidence|int if t.avg_confidence is not none else '–' }}%</div>
+    <div class="sub">category certainty</div></div>
+  <div class="card kpi"><div class="label">Technician time saved</div>
+    <div class="value">{{ '%.1f'|format((t.self_solved or 0) * 15 / 60) }} h</div>
+    <div class="sub">at 15 min per avoided ticket*</div></div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px">
+  <section class="card card-pad">
+    <div class="section-title"><h2>How each kind of problem ended</h2>
+      <div class="legend"><span><i class="s1"></i>Solved by self-help</span><span><i class="s2"></i>Ticket</span></div></div>
+    {% if by_category %}
+    {% set most = by_category|map(attribute='conversations')|max %}
+    <div class="bars">
+      {% for row in by_category %}
+      <div class="bar-row" title="{{ row.category }}: {{ row.self_solved }} solved by self-help, {{ row.tickets }} tickets">
+        <span class="name">{{ row.category }}</span>
+        <div class="stacked" style="width: {{ (row.conversations / most * 100)|round(1) }}%">
+          {% if row.self_solved %}<span class="s1" style="flex: {{ row.self_solved }}"></span>{% endif %}
+          {% if row.tickets %}<span class="s2" style="flex: {{ row.tickets }}"></span>{% endif %}
+        </div>
+        <span class="val">{{ row.self_solved_pct|int }}% solved</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted">No finished chats yet.</p>{% endif %}
+  </section>
+
+  <section class="card card-pad">
+    <div class="section-title"><h2>Which articles actually fix problems</h2><span class="muted small">solve rate · times suggested</span></div>
+    {% if articles %}
+    <div class="bars wide">
+      {% for a in articles[:7] %}
+      {% set art = kb.get(a.article_slug) %}
+      <div class="bar-row" title="Suggested {{ a.suggested }} times, solved {{ a.solved }}">
+        <a class="name" href="{{ url_for('kb_article', slug=a.article_slug) }}">{{ art.title if art else a.article_slug }}</a>
+        <div class="single"><span style="width: {{ a.solve_rate }}%"></span></div>
+        <span class="val">{{ a.solve_rate|int }}% · {{ a.suggested }}×</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}<p class="muted">No articles suggested yet.</p>{% endif %}
+  </section>
+</div>
+
+<div class="grid-2" style="grid-template-columns: 2fr 1fr; margin-bottom:20px">
+  <section class="card card-pad">
+    <div class="section-title"><h2>Recent conversations</h2></div>
+    <table>
+      <thead><tr><th>Employee</th><th>Problem</th><th>Outcome</th><th>Priority</th><th>Ticket</th></tr></thead>
+      <tbody>
+      {% for c in recent %}
+        <tr class="link" onclick="location.href='{{ url_for('conversation_detail', conversation_id=c.conversation_id) }}'">
+          <td class="nowrap"><strong>{{ c.requester }}</strong><div class="muted small">{{ c.department }} · {{ c.started_at|time_only }}</div></td>
+          <td><a class="quote" href="{{ url_for('conversation_detail', conversation_id=c.conversation_id) }}">{{ c.first_message or '(no problem described)' }}</a>
+            <div class="muted small">{{ c.category or '' }}{% if c.mode == 'claude' %} · Claude{% endif %}</div></td>
+          <td class="nowrap">{{ outcome(c.outcome) }}</td>
+          <td>{{ priority(c.priority) if c.outcome == 'ticket_created' }}</td>
+          <td>{% if c.ticket_id %}<a href="{{ helpdesk_url }}/tickets/{{ c.ticket_id }}" target="_blank" rel="noopener" onclick="event.stopPropagation()">#{{ c.ticket_id }}</a>{% endif %}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">No conversations yet. Try the <a href="{{ url_for('chat') }}">chat</a>.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="stack" style="align-content:start">
+    <section class="card card-pad">
+      <div class="section-title"><h2>Tickets by priority</h2></div>
+      {% if priorities %}
+      {% set top = priorities|map(attribute='tickets')|max %}
+      <div class="bars">
+        {% for p in priorities %}
+        <div class="bar-row" style="grid-template-columns: 80px 1fr 30px">
+          <span class="name">{{ priority(p.priority) }}</span>
+          <div class="single"><span style="width: {{ (p.tickets / top * 100)|round(1) }}%"></span></div>
+          <span class="val">{{ p.tickets }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p class="muted">No tickets yet.</p>{% endif %}
+    </section>
+    <section class="card card-pad">
+      <div class="section-title"><h2>Knowledge gaps</h2></div>
+      <p class="muted small">Tickets opened with no self-help article tried. Repeats here are ideas for new articles.</p>
+      <ul class="gaps">
+        {% for g in gaps %}
+        <li><a class="quote" href="{{ url_for('conversation_detail', conversation_id=g.conversation_id) }}">{{ g.first_message|truncate(60) }}</a>{{ priority(g.priority) }}</li>
+        {% else %}<li class="muted">None yet.</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+<p class="footnote">* Time saved assumes about 15 minutes of technician time per ticket for logging, triage, contacting the user
+  and walking them through the fix. Change it in <code>templates/console.html</code> to match your team.</p>
+{% endblock %}

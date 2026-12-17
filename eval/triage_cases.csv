@@ -1,0 +1,161 @@
+split,category,priority,message
+dev,Password and login,High,I'm locked out of my account after typing my password wrong a few times
+dev,Password and login,Medium,Windows says my password expired and I don't remember the old one
+dev,Password and login,High,I can't log in to the patient records system it says invalid password and I can't work
+dev,Password and login,Medium,I got a new phone and my authenticator codes don't work anymore
+dev,Password and login,Medium,forgot my password for email
+dev,Printer,High,The front desk printer is jammed and patients are waiting to check in
+dev,Printer,Medium,My computer says the printer is offline but it's on
+dev,Printer,Low,Can you add the billing printer to my PC please
+dev,Printer,Low,The printer in the back office keeps saying toner low
+dev,Printer,Medium,Print jobs are stuck in the queue and nothing prints
+dev,Hardware,Medium,My laptop is really slow and programs keep freezing
+dev,Hardware,Medium,my second monitor says no signal
+dev,Hardware,Low,A few keys on my keyboard stopped working
+dev,Hardware,Critical,The X-ray computer in operatory 3 won't turn on and we have a patient in the chair
+dev,Hardware,Medium,my mouse stopped working
+dev,Software,High,The imaging software crashes every time I open a patient x-ray
+dev,Software,Low,I need Adobe Acrobat installed to edit insurance forms
+dev,Software,Medium,Excel freezes whenever I open an attachment from email
+dev,Software,Medium,My PC has been stuck on working on updates 30% for an hour
+dev,Software,Medium,Outlook crashes when I try to open it
+dev,Network and Wi-Fi,High,The wifi keeps dropping in the back office every few minutes
+dev,Network and Wi-Fi,Critical,Internet is down at the whole front desk and we can't check patients in
+dev,Network and Wi-Fi,Medium,I get network path not found when I open the S drive
+dev,Network and Wi-Fi,Medium,The VPN won't connect from home
+dev,Network and Wi-Fi,High,no internet on my computer and I can't do anything
+dev,Email,Medium,I'm not getting emails from the insurance company anymore
+dev,Email,Medium,Outlook says my mailbox is full and I can't send
+dev,Email,High,I got an email asking me to confirm my password is it real
+dev,Email,Critical,I clicked a link in a weird email and typed my password and now my files look strange
+dev,Email,Low,how do I set up an out of office reply
+dev,New user and access,Medium,We have a new dental assistant starting Monday please set up their account
+dev,New user and access,Low,I moved to billing and need access to the billing shared folder
+dev,New user and access,High,Today is Sam's last day please disable his access
+dev,New user and access,Low,Can I get permission to the lab schedule folder
+dev,Hardware,High,My laptop won't turn on at all
+dev,Software,Medium,The patient records program shows an error when I save a chart
+dev,Network and Wi-Fi,Medium,Websites load really slowly on my computer
+dev,Email,Medium,Outlook is not syncing and shows working offline
+dev,Printer,High,none of the printers in the office are printing
+dev,Password and login,High,My account got disabled and I can't sign in to Windows
+dev,Password and login,High,I can't sign in to my computer it says my account has been locked
+dev,Password and login,Medium,need to reset my password it expired this morning
+dev,Password and login,High,lost my phone and need to set up two-factor on the new one
+dev,Printer,Medium,the scanner printer in the hallway shows a paper jam error
+dev,Printer,Low,can you install the lab printer on my new laptop when you get a chance
+dev,Printer,Medium,printer prints blank pages
+dev,Hardware,Medium,My computer takes 10 minutes to start up every morning
+dev,Hardware,Medium,The docking station isn't charging my laptop and the monitors are black
+dev,Hardware,Critical,the computer in operatory 2 is dead and the dentist can't see x-rays for the patient
+dev,Hardware,Low,my headset microphone is crackly
+dev,Software,Low,Please install Zoom on my PC
+dev,Software,High,The dental charting software keeps closing and I can't finish my notes
+dev,Software,Medium,Windows update failed with an error code
+dev,Software,Medium,Word won't open my documents
+dev,Network and Wi-Fi,Critical,the network is down for the whole office nobody can get online
+dev,Network and Wi-Fi,Medium,wifi is slow in the break room
+dev,Network and Wi-Fi,Medium,I can't connect to the VPN from my house
+dev,Network and Wi-Fi,Medium,my mapped drive disappeared
+dev,Email,High,I think I got a phishing email pretending to be our bank
+dev,Email,Critical,I opened an attachment from an unknown sender and now there is a ransom message on my screen
+dev,Email,Medium,emails from patients are going to my junk folder
+dev,Email,Medium,my mailbox is almost full
+dev,New user and access,Medium,new hygienist starts next week and needs an email and a login
+dev,New user and access,High,an employee was terminated today and we need their accounts disabled
+dev,New user and access,Low,I need access to the management reports folder
+dev,New user and access,Low,can I be added to the front desk group
+dev,Password and login,High,my password isn't working and I have patients waiting
+dev,Hardware,Medium,my screen keeps flickering
+dev,Software,Low,can I get Microsoft Visio
+dev,Network and Wi-Fi,High,ethernet not working at my desk and I can't work
+dev,Password and login,High,It keeps telling me my username or password is incorrect and I'm stuck at the login screen
+dev,Password and login,Medium,the code on my authenticator app isn't being accepted
+dev,Password and login,Medium,how often do I have to change my password
+dev,Password and login,High,locked out again and the front desk is full of patients
+dev,Printer,Medium,the printer by the lab keeps printing lines across every page
+dev,Printer,Low,printer near billing is low on toner
+dev,Printer,High,check-in forms won't print and the front desk has a line of patients
+dev,Printer,Medium,my print job never comes out of the printer
+dev,Hardware,Medium,laptop battery dies after 30 minutes
+dev,Hardware,Medium,my computer is super laggy since yesterday
+dev,Hardware,High,coffee spilled on my laptop and it shut off
+dev,Hardware,Low,can I get a second monitor for my desk
+dev,Software,Medium,Teams keeps freezing during calls
+dev,Software,Medium,adobe says my license expired
+dev,Software,High,the practice management software won't open and I have to schedule patients
+dev,Software,Low,I'd like Notepad++ installed
+dev,Network and Wi-Fi,Medium,the guest wifi password isn't working for patients
+dev,Network and Wi-Fi,High,I'm working from home today and the VPN keeps disconnecting so I can't work
+dev,Network and Wi-Fi,Critical,all of operatory 4 and 5 lost network and the x-ray system is offline
+dev,Network and Wi-Fi,Medium,my laptop can't see the S: drive
+dev,Email,Medium,outlook keeps asking for my password over and over
+dev,Email,Medium,I can't attach files bigger than 20MB
+dev,Email,High,someone emailed asking me to buy gift cards for the office manager
+dev,Email,Critical,I entered my login on a fake Microsoft page and now people say they got spam from me
+dev,New user and access,Medium,we're hiring a receptionist who starts on the 3rd
+dev,New user and access,Low,can you give me edit rights to the schedule spreadsheet
+dev,New user and access,High,our office manager quit this morning please remove her access
+dev,New user and access,Low,I need to be added to the billing distribution list
+dev,Hardware,Medium,the label printer's USB cable is broken
+dev,Software,Medium,Chrome shows a certificate error on the insurance portal
+dev,Password and login,High,Hi I can't get into my computer this morning it says the referenced account is currently locked out
+dev,Password and login,Medium,my password is about to expire how do I change it
+dev,Password and login,Medium,I'm not getting the push notification to approve my sign in
+dev,Password and login,High,can't log into anything since I came back from vacation
+dev,Printer,Medium,the color printer is printing everything in black and white
+dev,Printer,Medium,printer keeps saying paper out but the tray is full
+dev,Printer,Low,could you add the new copier to my computer
+dev,Printer,High,The prescription printer isn't working and the dentist needs to print a prescription for the patient now
+dev,Hardware,Medium,my laptop fan is really loud and it gets hot
+dev,Hardware,Medium,the touchpad on my laptop stopped responding
+dev,Hardware,Low,I need a new mouse pad and a wrist rest
+dev,Hardware,High,my computer shows a blue screen and restarts over and over
+dev,Software,Medium,PDFs won't open they just show a spinning circle
+dev,Software,Medium,the insurance claims program says it needs an update and won't let me in
+dev,Software,Low,please install the Spanish language pack for Word
+dev,Software,High,the x-ray imaging program shows a database error and nobody in operatory 1 can view images
+dev,Network and Wi-Fi,Medium,the wifi signal is weak at my desk
+dev,Network and Wi-Fi,Critical,every computer in the building lost internet
+dev,Network and Wi-Fi,Medium,remote desktop to my office PC isn't working from home
+dev,Network and Wi-Fi,High,I can't get on the network at all and I have a full schedule of patients
+dev,Email,Medium,I sent an email to the wrong person can it be recalled
+dev,Email,Medium,my calendar invites aren't showing up in outlook
+dev,Email,High,there's an email in my inbox saying my mailbox will be deleted unless I click a link
+dev,Email,Critical,I clicked a link and entered my password and now my account is sending emails I didn't write
+dev,Email,Low,how do I add a signature to my emails
+dev,New user and access,Medium,a new lab tech starts on Monday the 12th and needs a login and email
+dev,New user and access,Low,please give Zoe access to the lab orders folder
+dev,New user and access,High,we let a front desk employee go today and they still have access
+dev,New user and access,Low,can I get admin rights to install printers
+dev,Hardware,Medium,the barcode scanner at the front desk isn't scanning
+holdout,Password and login,High,I typed my password wrong too many times and now it says my account is locked
+holdout,Password and login,Low,how do I change my password before it expires next month
+holdout,Password and login,High,the authenticator app isn't on my new phone so I can't approve the sign in and I'm stuck
+holdout,Password and login,Medium,it keeps asking me to sign in again every time I open the patient portal
+holdout,Printer,Medium,the printer in the back office is printing everything with streaks
+holdout,Printer,High,none of the printers at the front desk will print and we need to print patient forms
+holdout,Printer,Low,the copier says toner is low again
+holdout,Printer,Medium,my print jobs are stuck in the queue and nothing comes out
+holdout,Hardware,High,my laptop won't turn on at all and I have a meeting in 10 minutes
+holdout,Hardware,Medium,the second monitor at my desk keeps flickering
+holdout,Hardware,Low,could I get a second keyboard for my desk when you get a chance
+holdout,Hardware,High,coffee spilled on my keyboard and the laptop shut off
+holdout,Hardware,Medium,my computer is really slow in the mornings
+holdout,Software,Medium,Adobe Acrobat crashes when I try to sign a PDF
+holdout,Software,Low,please install Zoom on my computer
+holdout,Software,High,the imaging software crashes every time we take an x-ray and the patient is in the chair
+holdout,Software,Medium,Chrome says the certificate is not valid on our supplier website
+holdout,Network and Wi-Fi,Critical,the internet is down for the whole office
+holdout,Network and Wi-Fi,Medium,the wifi in the break room is weak
+holdout,Network and Wi-Fi,High,I can't connect to the VPN from home and can't work
+holdout,Network and Wi-Fi,Medium,the S drive is really slow to open files today
+holdout,Email,Medium,Outlook stopped syncing my calendar on my phone
+holdout,Email,High,I got an email asking me to confirm my password on a strange website
+holdout,Email,Critical,I clicked a link in an email and now my account is sending spam to everyone
+holdout,Email,Low,how do I set up an out of office reply
+holdout,Email,Medium,my mailbox is almost full and Outlook keeps warning me
+holdout,New user and access,Medium,a new hygienist starts next week and needs an account and email
+holdout,New user and access,High,today is the office manager's last day and her access needs to be removed
+holdout,New user and access,Low,can I get access to the billing folder on the shared drive
+holdout,New user and access,Low,please add me to the front desk distribution list

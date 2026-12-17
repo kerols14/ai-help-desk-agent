@@ -1,0 +1,4 @@
+flask>=3.0
+anthropic>=2.22
+markdown>=3.5
+pytest>=8.0

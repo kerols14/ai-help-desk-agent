@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Knowledge base{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Knowledge base</h1>
+  <p>The self-help articles the assistant searches. Try a search to see the same ranking the agent uses.</p></div></div>
+<form class="kb-search" method="get">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search, e.g. “printer says offline”" aria-label="Search articles">
+  <button class="button">Search</button>
+</form>
+{% if q %}
+  <div class="kb-group"><h2>Best matches for “{{ q }}”</h2>
+  {% for r in results %}
+    <a class="card kb-card" style="margin-bottom:10px" href="{{ url_for('kb_article', slug=r.article.slug) }}">
+      <strong>{{ r.article.title }} › {{ r.section.heading }}</strong>
+      <span>score {{ '%.1f'|format(r.score) }} · matched {{ r.matched_terms|join(', ') }}</span></a>
+  {% else %}<p class="muted">No articles matched. The assistant would open a ticket for this.</p>{% endfor %}
+  </div>
+{% endif %}
+{% for cat, articles in groups.items() %}
+<div class="kb-group"><h2>{{ cat }}</h2>
+  <div class="kb-cards">
+  {% for a in articles %}
+    <a class="card kb-card" href="{{ url_for('kb_article', slug=a.slug) }}"><strong>{{ a.title }}</strong>
+      <span>{{ a.sections|map(attribute='heading')|join(' · ') }}</span></a>
+  {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% endblock %}

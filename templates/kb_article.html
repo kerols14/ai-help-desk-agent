@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('kb_index') }}">Knowledge base</a> › {{ article.category }}</div>
+<article class="card prose">{{ body }}
+  <p class="muted small" style="margin-top:26px">Didn't fix it? <a href="{{ url_for('chat') }}">Chat with the assistant</a> and it will open a ticket for you.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% macro priority(p) %}{% if p %}<span class="badge {{ p }}">{{ p }}</span>{% endif %}{% endmacro %}
+{% macro outcome(o) %}<span class="badge {{ o }}">{{ {'self_solved': 'Solved by self-help', 'ticket_created': 'Ticket created', 'open': 'In progress', 'answered': 'Answered'}[o] }}</span>{% endmacro %}
+{% macro trace_list(trace) %}
+<ol class="trace">
+  {% for step in trace %}
+  <li><code>{{ step.tool }}</code>{% if step.input and step.input.values()|select|list %} <span class="muted">{{ step.input.values()|select|join(' · ')|truncate(70) }}</span>{% endif %}
+    <span class="res">→ {{ step.result }}</span></li>
+  {% endfor %}
+</ol>
+{% endmacro %}

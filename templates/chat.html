@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Chat{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <section class="card chat" aria-label="Chat with the IT help assistant">
+    <div class="chat-head">
+      <span class="avatar">{% include "_icon_bot.html" %}</span>
+      <div class="who"><strong>IT Help Assistant</strong>
+        <span><span class="online"></span>Online · searches {{ article_count }} help articles and opens tickets for you</span></div>
+      <label class="as">Chatting as
+        <select id="requester">
+          {% for r in requesters %}<option value="{{ r.requester_id }}" {{ 'selected' if r.full_name == 'Maria Lopez' }}>{{ r.full_name }} · {{ r.department }}</option>{% endfor %}
+        </select>
+      </label>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <span class="avatar">{% include "_icon_bot.html" %}</span>
+        <h2>Hi! What can I help you with?</h2>
+        <p>Describe the problem in your own words. I'll try a quick fix with you, and if that doesn't work
+           I'll open a ticket and send it to the right technician.</p>
+        <div class="chips">
+          {% for s in suggestions %}<button class="chip" data-say="{{ s }}">{{ s }}</button>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="quick" id="quick"></div>
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="Describe your IT problem…" aria-label="Message" maxlength="2000"></textarea>
+      <button class="button" id="send" aria-label="Send" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="composer-note">Never share your password in chat. IT will never ask for it.</div>
+  </section>
+
+  <aside class="card insight" aria-label="What the agent is doing">
+    <div class="insight-head"><h2>Behind the scenes</h2></div>
+    <div class="insight-body" id="insight">
+      <div class="empty">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        Start a chat to see how the agent sorts the problem, which articles it finds and what it does.
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='chat.js') }}"></script>{% endblock %}

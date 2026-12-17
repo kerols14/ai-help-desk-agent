@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}IT Help Assistant{% endblock %} · Riverbend IT</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233b5bdb'/%3E%3Cpath d='M9 11h14v8h-7l-4 3v-3H9z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body data-helpdesk="{{ helpdesk_url }}">
+{% set page = request.endpoint %}
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('chat') }}">
+      <span class="logo">{% include "_icon_bot.html" %}</span>
+      <span>IT Help Assistant<small>Riverbend Dental Group</small></span>
+    </a>
+    <nav class="nav">
+      <a href="{{ url_for('chat') }}" class="{{ 'active' if page == 'chat' }}">Chat</a>
+      <a href="{{ url_for('console') }}" class="{{ 'active' if page in ('console', 'conversation_detail') }}">Agent console</a>
+      <a href="{{ url_for('triage_queue') }}" class="{{ 'active' if page == 'triage_queue' }}">Triage queue</a>
+      <a href="{{ url_for('kb_index') }}" class="{{ 'active' if page in ('kb_index', 'kb_article') }}">Knowledge base</a>
+    </nav>
+    {% if mode == 'claude' %}
+      <span class="mode claude" title="Replies are written by Claude using the help desk tools"><span class="dot"></span>Claude mode</span>
+    {% else %}
+      <span class="mode offline" title="Rules-based agent. No API key or internet needed."><span class="dot"></span>Offline mode</span>
+    {% endif %}
+    <a class="ext" href="{{ helpdesk_url }}" target="_blank" rel="noopener">Help desk ↗</a>
+  </div>
+</header>
+<main>
+  <div class="wrap">{% block content %}{% endblock %}</div>
+</main>
+<script src="{{ url_for('static', filename='motion.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

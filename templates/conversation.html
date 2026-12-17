@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_macros.html" import priority, outcome, trace_list %}
+{% block title %}Conversation {{ c.conversation_id }}{% endblock %}
+{% block content %}
+<div class="crumbs"><a href="{{ url_for('console') }}">Agent console</a> › Conversation {{ c.conversation_id }}</div>
+<div class="page-head">
+  <div><h1>{{ who.full_name }} <span class="muted" style="font-weight:500">· {{ who.department }}</span></h1>
+    <p>{{ c.started_at|short }} · {{ outcome(c.outcome) }} {{ priority(c.priority) if c.ticket_id }}
+       <span class="badge {{ c.mode }}">{{ 'Claude' if c.mode == 'claude' else 'Offline agent' }}</span>
+       {% if c.ticket_id %}· <a href="{{ helpdesk_url }}/tickets/{{ c.ticket_id }}" target="_blank" rel="noopener">Ticket #{{ c.ticket_id }} ↗</a>{% endif %}</p></div>
+</div>
+<section class="card card-pad transcript">
+  {% for m in messages %}
+    <div class="msg {{ m.role }}">
+      {% if m.role == 'agent' %}<span class="avatar sm">{% include "_icon_bot.html" %}</span>
+      {% else %}<span class="avatar sm user">{{ who.full_name.replace('Dr. ', '').split()[:2]|map('first')|join }}</span>{% endif %}
+      <div class="bubble">{% if m.role == 'agent' %}{{ m.content|markdown }}{% else %}{{ m.content }}{% endif %}</div>
+    </div>
+    {% if m.meta and m.meta.trace %}
+    <details class="behind"><summary>What the agent did ({{ m.meta.trace|length }} step{{ 's' if m.meta.trace|length != 1 }})</summary>
+      {{ trace_list(m.meta.trace) }}
+      {% if m.meta.insight.triage %}<p class="muted small">Triage reasons: {{ m.meta.insight.triage.reasons|join('; ') }}</p>{% endif %}
+    </details>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_macros.html" import priority %}
+{% block title %}Triage queue{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><h1>Triage queue</h1>
+    <p>New tickets nobody has picked up yet, sorted by the agent's priority. Each one has a suggested priority and
+       technician with the reasons. A technician approves, and the ticket moves to <em>In progress</em> in the help desk.</p></div>
+  <span class="badge">{{ items|length }} waiting</span>
+</div>
+{% if request.args.done %}<div class="flash">Ticket #{{ request.args.done }} assigned and moved to In progress.</div>{% endif %}
+<div class="queue">
+  {% for i in items %}
+  {% set tk = i.ticket %}{% set tr = i.triage %}
+  <article class="card qitem">
+    <div class="left">
+      <div class="qmeta"><strong>#{{ tk.ticket_id }}</strong><span>{{ tk.requester }} · {{ tk.department }}</span><span>opened {{ tk.created_at|short }}</span>
+        {% if tr.security_incident %}<span class="badge security">Security</span>{% endif %}</div>
+      <h3>{{ tk.title }}</h3>
+      <p class="muted desc" style="margin-bottom:10px">{{ tk.description }}</p>
+      <ul class="reasons">{% for r in tr.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+    <div class="right">
+      <div class="change"><span class="muted">Priority</span> {{ priority(tk.priority) }}
+        {% if tk.priority != tr.priority %}<span class="muted">→</span> {{ priority(tr.priority) }}{% else %}<span class="muted small">agent agrees</span>{% endif %}</div>
+      <div class="change"><span class="muted">Category</span> <strong>{{ tr.category }}</strong>
+        {% if tk.category != tr.category %}<span class="muted small">(submitted as {{ tk.category }})</span>{% endif %}</div>
+      {% if i.tech %}<div class="small"><span class="muted">Suggested:</span> <strong>{{ i.tech.name }}</strong> · tier {{ i.tech.tier }}
+        <div class="muted small">{{ i.tech.reason }}</div></div>{% endif %}
+      <form class="approve" method="post" action="{{ url_for('approve_triage', ticket_id=tk.ticket_id) }}">
+        <select name="priority" aria-label="Priority">{% for p in ['Critical', 'High', 'Medium', 'Low'] %}<option {{ 'selected' if p == tr.priority }}>{{ p }}</option>{% endfor %}</select>
+        <select name="tech_id" aria-label="Technician">{% for te in technicians %}<option value="{{ te.tech_id }}" {{ 'selected' if i.tech and te.tech_id == i.tech.tech_id }}>{{ te.full_name }}</option>{% endfor %}</select>
+        <button class="button">Approve and assign</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <div class="card card-pad empty">The queue is empty. Every new ticket has a technician.</div>
+  {% endfor %}
+</div>
+{% endblock %}
